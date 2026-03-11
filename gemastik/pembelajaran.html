@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pembelajaran - SiTari</title>
+    <link href="https://fonts.googleapis.com/css2?family=Berkshire+Swash&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+   
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <div class="logo"></div>
+                <h1>SiTari</h1>
+                <span class="tagline typewriter">Gerak Asik, Budaya Klasik!</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html">Beranda</a></li>
+                <li><a href="pembelajaran.html" class="active">Pembelajaran</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Learning Header -->
+    <section class="learning-header">
+        <div class="container">
+            <h2 id="dance-title">Pembelajaran Tari Tradisional</h2>
+            <p>Ikuti gerakan tutorial dan dapatkan feedback real-time</p>
+        </div>
+    </section>
+
+    <!-- Main Learning Content -->
+    <section class="learning-content">
+        <div class="container">
+            <div class="learning-grid">
+                <!-- Camera Section -->
+                <div class="camera-section">
+                    <div class="camera-card">
+                        <div class="camera-header">
+                            <h3>Kamera Anda</h3>
+                            <div class="recording-indicator" id="recording-indicator">
+                                <span class="indicator-dot"></span>
+                                <span id="recording-text">Tidak Aktif</span>
+                            </div>
+                        </div>
+                        <div class="camera-container">
+                            <img id="user-camera" src="" alt="Kamera pengguna">
+                            <canvas id="screenshot-canvas" style="display: none;"></canvas>
+                            <div class="camera-overlay" id="camera-overlay">
+                                <p>Klik "Mulai Kamera" untuk memulai</p>
+                            </div>
+                        </div>
+                        <div class="camera-controls">
+                            <button id="start-camera" class="btn-primary">Mulai Kamera</button>
+                            <button id="stop-camera" class="btn-secondary" style="display: none;">Stop Kamera</button>
+                            <button id="reset-session" class="btn-outline">Reset</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tutorial Video Section -->
+                <div class="tutorial-section">
+                    <div class="tutorial-card">
+                        <div class="tutorial-header">
+                            <h3>Referensi Pembelajaran</h3>
+                            <select id="dance-selector" onchange="changeDance()">
+                                <option value="saman">Tari Saman</option>
+                                <option value="kecak">Tari Kecak</option>
+                                <option value="pendet">Tari Pendet</option>
+                                <option value="jaipong">Tari Jaipong</option>
+                            </select>
+                        </div>
+                        <div class="tutorial-container">
+                            <video id="tutorial-video" controls>
+                            </video>
+                            <div class="tutorial-overlay" id="tutorial-overlay">
+                                <button id="play-tutorial" class="play-btn">▶</button>
+                            </div>
+                        </div>
+                        <div class="tutorial-info">
+                            <h4 id="tutorial-title"></h4>
+                            <p id="tutorial-description"></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Error Screenshots Section -->
+            <div class="screenshots-section" id="screenshots-section" style="display: none;">
+                <div class="screenshots-card">
+                    <h3>Screenshot Kesalahan & Evaluasi</h3>
+                    <div class="screenshots-list" id="screenshots-list">
+                        <!-- Screenshots will be added here dynamically -->
+                    </div>
+                    <div class="overall-evaluation">
+                        <h4>Evaluasi Keseluruhan:</h4>
+                        <ul id="evaluation-list">
+                            <li>Mulai pembelajaran untuk mendapatkan evaluasi</li>
+                        </ul>
+                    </div>
+                    <div class="camera-required-notice" style="background-color: #fef3c7; border-radius: 8px; padding: 10px; margin-top: 15px; border-left: 4px solid #d97706;">
+                        <p style="color: #92400e; font-weight: bold; margin: 0;"><strong>Catatan:</strong> Evaluasi hanya tersedia saat kamera aktif.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Notification Area -->
+    <div id="notification-area" class="notification-area">
+        <!-- Notifications will appear here -->
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
